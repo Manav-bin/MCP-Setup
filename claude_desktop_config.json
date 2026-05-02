@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "burp": {
+      "command": "C:\\Program Files\\Java\\jdk-21\\bin\\java.exe",
+      "args": [
+        "-jar",
+        "C:\\Users\\Manav\\AppData\\Roaming\\BurpSuite\\mcp-proxy\\mcp-proxy-all.jar",
+        "--sse-url",
+        "http://127.0.0.1:9876"
+      ]
+    },
+    "kali-shell": {
+      "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+      "args": [
+        "exec",
+        "-i",
+        "kali-mcp",
+        "python3",
+        "/root/mcp_server.py"
+      ]
+    }
+  },
+  "preferences": {
+    "chromeExtensionEnabled": false,
+    "coworkScheduledTasksEnabled": false,
+    "ccdScheduledTasksEnabled": false,
+    "sidebarMode": "chat",
+    "coworkWebSearchEnabled": true
+  }
+}

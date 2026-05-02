@@ -1,0 +1,34 @@
+# docker-compose.yml
+# Usage: docker compose up -d
+# Place itsPPT.ovpn in the same folder as this file before running.
+
+services:
+  kali-mcp:
+    build: .
+    container_name: kali-mcp
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+
+    # VPN + nmap need these kernel capabilities and the tun device
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun:/dev/net/tun
+
+    volumes:
+      # Mount ovpn file into container (read-only)
+      - ./itsPPT.ovpn:/root/itsPPT.ovpn:ro
+      # Shared workspace between host and container
+      - ./workspace:/root/workspace
+
+    # Update package list first, then install openvpn, then start VPN
+    command: >
+      bash -c "
+        apt-get update -q &&
+        apt-get install -y -q openvpn &&
+        openvpn --config /root/itsPPT.ovpn --daemon --log /root/vpn.log &&
+        echo 'VPN started. Logs at /root/vpn.log' &&
+        tail -f /dev/null
+      "
